@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Phone, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,28 @@ const NAV_ITEMS = [
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isTakrarOpen, setIsTakrarOpen] = useState(false);
+    const [marqueeText, setMarqueeText] = useState("ग्रामपंचायत उटवद, ता जालना, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.");
+    const [gpInfo, setGpInfo] = useState({
+        name: "ग्रामपंचायत उटवद",
+        address: "ता जालना, जि. जालना"
+    });
+
+    useEffect(() => {
+        fetch("/api/content?section=settings")
+            .then((res) => res.json())
+            .then((data) => {
+                if (data) {
+                    if (data.title) setMarqueeText(data.title);
+                    if (data.metadata) {
+                        setGpInfo({
+                            name: data.metadata.gpName || "ग्रामपंचायत उटवद",
+                            address: data.metadata.gpAddress || "ता जालना, जि. जालना"
+                        });
+                    }
+                }
+            })
+            .catch((err) => console.error(err));
+    }, []);
 
     return (
         <>
@@ -26,9 +48,9 @@ export default function Header() {
                 <div className="bg-orange-600 px-4 py-1 text-white">
                     <div className="container mx-auto flex items-center justify-between text-sm">
                         <div className="flex items-center gap-4">
-                            <span>ग्रामपंचायत उटवद</span>
+                            <span>{gpInfo.name}</span>
                             <span className="hidden sm:inline">|</span>
-                            <span className="hidden sm:inline">ता जालना, जि. जालना</span>
+                            <span className="hidden sm:inline">{gpInfo.address}</span>
                         </div>
                         <Link href="/admin" target="_blank" className="hover:underline">
                             Admin Login
@@ -67,7 +89,7 @@ export default function Header() {
                                 className="flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700 transition-colors"
                             >
                                 <AlertTriangle className="h-4 w-4" />
-                                तक्रार
+                                <span className="hidden sm:inline">तक्रार</span>
                             </button>
                         </nav>
 
@@ -113,7 +135,7 @@ export default function Header() {
             {/* Marquee Section */}
             <div className="bg-orange-50 border-b border-orange-100 py-2 overflow-hidden">
                 <div className="animate-marquee whitespace-nowrap text-orange-800 font-medium">
-                    ग्रामपंचायत उटवद, ता जालना, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.
+                    {marqueeText}
                 </div>
             </div>
 

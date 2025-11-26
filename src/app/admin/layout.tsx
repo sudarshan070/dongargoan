@@ -12,7 +12,8 @@ import {
     FileStack,
     LogOut,
     Menu,
-    X
+    X,
+    Settings
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -64,6 +65,7 @@ export default function AdminLayout({
         { href: "/admin/staff", label: "Staff / Padadhikari", icon: Users },
         { href: "/admin/gallery", label: "Photo Gallery", icon: ImageIcon },
         { href: "/admin/schemes", label: "Schemes & PDFs", icon: FileStack },
+        { href: "/admin/settings", label: "Settings", icon: Settings },
     ];
 
     return (
