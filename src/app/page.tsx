@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/home/AboutSection";
 import StructureSection from "@/components/home/StructureSection";
+import PadadhikariSection from "@/components/home/PadadhikariSection";
 import StatsSection from "@/components/home/StatsSection";
 import CTASection from "@/components/home/CTASection";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <StructureSection />
+      <PadadhikariSection />
       <StatsSection />
       <CTASection />
       <Footer />

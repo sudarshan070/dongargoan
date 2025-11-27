@@ -28,11 +28,13 @@ const StaffSchema = new Schema({
     name: { type: String, required: true },
     title: { type: String, required: true }, // Designation
     image: { type: String },
-    type: { type: String, enum: ['member', 'employee', 'representative'], required: true }, // Tab category
+    type: { type: String, enum: ['administrative', 'employee', 'representative'], required: true }, // administrative=Prashaskiya, representative=Padadhikari, employee=Karmachari
+    showOnHome: { type: Boolean, default: false },
     order: { type: Number, default: 0 },
 }, { timestamps: true });
 
-export const Staff = models.Staff || model("Staff", StaffSchema);
+if (models.Staff) delete models.Staff;
+export const Staff = model("Staff", StaffSchema);
 
 // Gallery Schema
 const GallerySchema = new Schema({

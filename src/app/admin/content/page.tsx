@@ -171,25 +171,90 @@ export default function ContentPage() {
                 {selectedSection === "hero" && (
                     <div className="space-y-4 lg:col-span-3 rounded-lg border bg-white p-6 shadow-sm">
                         <h3 className="text-lg font-bold text-gray-800">Hero Media</h3>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Video URL (mp4)</label>
-                            <input
-                                type="text"
-                                value={content.metadata?.videoUrl || ""}
-                                onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, videoUrl: e.target.value } })}
-                                placeholder="https://example.com/video.mp4"
-                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
-                            />
+
+                        {/* Video Input */}
+                        <div className="space-y-2">
+                            <label className="block text-sm font-medium text-gray-700">Video Source</label>
+                            <div className="flex flex-col gap-2">
+                                <input
+                                    type="text"
+                                    value={content.metadata?.videoUrl || ""}
+                                    onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, videoUrl: e.target.value } })}
+                                    placeholder="Enter Video URL (mp4)"
+                                    className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
+                                />
+                                <div className="flex items-center gap-2">
+                                    <span className="text-sm text-gray-500">OR Upload:</span>
+                                    <input
+                                        type="file"
+                                        accept="video/mp4,video/webm"
+                                        onChange={async (e) => {
+                                            const file = e.target.files?.[0];
+                                            if (!file) return;
+                                            const formData = new FormData();
+                                            formData.append("file", file);
+                                            const toastId = toast.loading("Uploading video...");
+                                            try {
+                                                const res = await fetch("/api/upload", { method: "POST", body: formData });
+                                                const data = await res.json();
+                                                if (data.url) {
+                                                    setContent((prev) => ({ ...prev, metadata: { ...prev.metadata, videoUrl: data.url } }));
+                                                    toast.success("Video uploaded", { id: toastId });
+                                                } else {
+                                                    toast.error("Upload failed", { id: toastId });
+                                                }
+                                            } catch (err) {
+                                                toast.error("Upload error", { id: toastId });
+                                            }
+                                        }}
+                                        className="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                    />
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Background Image URL (Fallback)</label>
-                            <input
-                                type="text"
-                                value={content.metadata?.imageUrl || ""}
-                                onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, imageUrl: e.target.value } })}
-                                placeholder="https://example.com/image.jpg"
-                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
-                            />
+
+                        {/* Image Input */}
+                        <div className="space-y-2">
+                            <label className="block text-sm font-medium text-gray-700">Background Image (Fallback)</label>
+                            <div className="flex flex-col gap-2">
+                                <input
+                                    type="text"
+                                    value={content.metadata?.imageUrl || ""}
+                                    onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, imageUrl: e.target.value } })}
+                                    placeholder="Enter Image URL"
+                                    className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
+                                />
+                                <div className="flex items-center gap-2">
+                                    <span className="text-sm text-gray-500">OR Upload:</span>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={async (e) => {
+                                            const file = e.target.files?.[0];
+                                            if (!file) return;
+                                            const formData = new FormData();
+                                            formData.append("file", file);
+                                            const toastId = toast.loading("Uploading image...");
+                                            try {
+                                                const res = await fetch("/api/upload", { method: "POST", body: formData });
+                                                const data = await res.json();
+                                                if (data.url) {
+                                                    setContent((prev) => ({ ...prev, metadata: { ...prev.metadata, imageUrl: data.url } }));
+                                                    toast.success("Image uploaded", { id: toastId });
+                                                } else {
+                                                    toast.error("Upload failed", { id: toastId });
+                                                }
+                                            } catch (err) {
+                                                toast.error("Upload error", { id: toastId });
+                                            }
+                                        }}
+                                        className="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                    />
+                                </div>
+                            </div>
+                            {content.metadata?.imageUrl && (
+                                <img src={content.metadata.imageUrl} alt="Preview" className="h-32 w-auto rounded-lg object-cover border" />
+                            )}
                         </div>
                     </div>
                 )}

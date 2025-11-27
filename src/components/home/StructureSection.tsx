@@ -22,7 +22,11 @@ export default function StructureSection() {
                 // Filter for key roles or just take top 3 sorted by order
                 // Assuming the admin sets the order correctly for Sarpanch, Upsarpanch, Gramsevak
                 if (Array.isArray(data)) {
-                    setStaffList(data.slice(0, 3));
+                    // Filter for 'administrative' type and showOnHome
+                    const administrative = data.filter((staff: any) =>
+                        staff.type === 'administrative' && staff.showOnHome
+                    );
+                    setStaffList(administrative);
                 }
             })
             .catch((err) => console.error(err));

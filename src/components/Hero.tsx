@@ -25,14 +25,15 @@ export default function Hero() {
             .catch((err) => console.error(err));
     }, []);
 
-    const videoUrl = content.metadata?.videoUrl || "https://assets.mixkit.co/videos/preview/mixkit-countryside-meadow-4075-large.mp4";
+    const videoUrl = content.metadata?.videoUrl;
     const imageUrl = content.metadata?.imageUrl || "/hero-poster.jpg";
 
     return (
         <div className="relative h-[80vh] w-full overflow-hidden">
             {/* Video Background */}
+            {/* Video Background */}
             <div className="absolute inset-0 z-0">
-                {content.metadata?.videoUrl ? (
+                {videoUrl ? (
                     <video
                         autoPlay
                         loop
@@ -44,24 +45,12 @@ export default function Hero() {
                         <source src={videoUrl} type="video/mp4" />
                         Your browser does not support the video tag.
                     </video>
-                ) : content.metadata?.imageUrl ? (
+                ) : (
                     <img
                         src={imageUrl}
                         alt="Hero Background"
                         className="h-full w-full object-cover"
                     />
-                ) : (
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="h-full w-full object-cover"
-                        poster={imageUrl}
-                    >
-                        <source src={videoUrl} type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
                 )}
 
                 {/* Overlay */}

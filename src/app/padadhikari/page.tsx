@@ -14,7 +14,7 @@ interface Staff {
 }
 
 export default function PadadhikariPage() {
-    const [activeTab, setActiveTab] = useState("member");
+    const [activeTab, setActiveTab] = useState("representative");
     const [staffList, setStaffList] = useState<Staff[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -37,9 +37,8 @@ export default function PadadhikariPage() {
     const filteredStaff = staffList.filter((staff) => staff.type === activeTab);
 
     const tabs = [
-        { id: "member", label: "सर्व सदस्य" },
-        { id: "representative", label: "ग्रा. पं. कार्यकर्तीणी" }, // Assuming this maps to 'representative' or similar
-        { id: "employee", label: "ग्रा. पं. कर्मचारी" },
+        { id: "representative", label: "पदाधिकारी" },
+        { id: "employee", label: "कर्मचारी" },
     ];
 
     return (

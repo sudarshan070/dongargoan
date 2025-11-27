@@ -41,6 +41,7 @@ export async function POST(req: Request) {
         const staff = await Staff.create(body);
         return NextResponse.json(staff);
     } catch (error) {
+        console.error("Staff POST Error:", error);
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }

@@ -10,6 +10,7 @@ interface Staff {
     title: string;
     image: string;
     type: string;
+    showOnHome: boolean;
     order: number;
 }
 
@@ -78,6 +79,7 @@ export default function StaffPage() {
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Home</th>
                                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                             </tr>
                         </thead>
@@ -94,6 +96,17 @@ export default function StaffPage() {
                                     </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{staff.title}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 capitalize">{staff.type}</td>
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        {staff.showOnHome ? (
+                                            <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                                                Yes
+                                            </span>
+                                        ) : (
+                                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800">
+                                                No
+                                            </span>
+                                        )}
+                                    </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <button onClick={() => openModal(staff)} className="text-blue-600 hover:text-blue-900 mr-4">
                                             <Pencil className="h-4 w-4" />
@@ -127,8 +140,9 @@ function StaffModal({ staff, onClose, onSave }: { staff: Staff | null; onClose: 
     const [formData, setFormData] = useState({
         name: staff?.name || "",
         title: staff?.title || "",
-        type: staff?.type || "member",
+        type: staff?.type || "administrative",
         image: staff?.image || "",
+        showOnHome: staff?.showOnHome || false,
         order: staff?.order || 0,
     });
     const [uploading, setUploading] = useState(false);
@@ -209,17 +223,44 @@ function StaffModal({ staff, onClose, onSave }: { staff: Staff | null; onClose: 
                             onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                             className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
                         >
-                            <option value="member">Member (Sadasya)</option>
-                            <option value="employee">Employee (Karmachari)</option>
-                            <option value="representative">Representative (Karyakarta)</option>
+                            <option value="administrative">Administrative (प्रशासकीय)</option>
+                            <option value="representative">Representative (पदाधिकारी)</option>
+                            <option value="employee">Employee (कर्मचारी)</option>
                         </select>
                     </div>
+
+                    {(formData.type === 'administrative' || formData.type === 'representative') && (
+                        <div className="flex items-center gap-2">
+                            <input
+                                type="checkbox"
+                                id="showOnHome"
+                                checked={formData.showOnHome}
+                                onChange={(e) => setFormData({ ...formData, showOnHome: e.target.checked })}
+                                className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            />
+                            <label htmlFor="showOnHome" className="text-sm font-medium text-gray-700">
+                                Show on Homepage
+                            </label>
+                        </div>
+                    )}
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Image</label>
-                        <input type="file" onChange={handleUpload} className="mt-1 block w-full" />
+                        <div className="space-y-2">
+                            <input
+                                type="text"
+                                value={formData.image}
+                                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                                placeholder="Enter Image URL"
+                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
+                            />
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm text-gray-500">OR Upload:</span>
+                                <input type="file" onChange={handleUpload} className="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+                            </div>
+                        </div>
                         {uploading && <p className="text-sm text-gray-500">Uploading...</p>}
                         {formData.image && (
-                            <img src={formData.image} alt="Preview" className="mt-2 h-20 w-20 rounded object-cover" />
+                            <img src={formData.image} alt="Preview" className="mt-2 h-20 w-20 rounded object-cover border" />
                         )}
                     </div>
                     <div className="flex justify-end gap-3 pt-4">
