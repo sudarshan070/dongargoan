@@ -7,13 +7,20 @@ import RichTextEditor from "@/components/admin/RichTextEditor";
 const SECTIONS = [
     { id: "hero", label: "Home Page Hero" },
     { id: "about", label: "About Gram Panchayat" },
-    { id: "structure", label: "Administrative Structure" },
-    { id: "contact", label: "Contact Information" },
+    { id: "stats", label: "Statistics" },
 ];
 
 export default function ContentPage() {
     const [selectedSection, setSelectedSection] = useState(SECTIONS[0].id);
-    const [content, setContent] = useState({
+    const [content, setContent] = useState<{
+        title: string;
+        title2: string;
+        subtitle: string;
+        subtitle2: string;
+        body: string;
+        body2: string;
+        metadata: Record<string, string>;
+    }>({
         title: "",
         title2: "",
         subtitle: "",
@@ -107,36 +114,36 @@ export default function ContentPage() {
                 </div>
 
                 {/* Editor Area */}
-                <div className="space-y-4 lg:col-span-3 rounded-lg border bg-white p-6 shadow-sm">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Title</label>
-                        <input
-                            type="text"
-                            value={content.title}
-                            onChange={(e) => setContent({ ...content, title: e.target.value })}
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Subtitle</label>
-                        <input
-                            type="text"
-                            value={content.subtitle}
-                            onChange={(e) => setContent({ ...content, subtitle: e.target.value })}
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
-                        />
-                    </div>
 
 
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Content Body (Left Column)</label>
-                        <RichTextEditor
-                            value={content.body}
-                            onChange={(val) => setContent({ ...content, body: val })}
-                        />
-                    </div>
+                {selectedSection === "about" && (
+                    <div className="space-y-4 lg:col-span-3 rounded-lg border bg-white p-6 shadow-sm">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Title</label>
+                            <input
+                                type="text"
+                                value={content.title}
+                                onChange={(e) => setContent({ ...content, title: e.target.value })}
+                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Subtitle</label>
+                            <input
+                                type="text"
+                                value={content.subtitle}
+                                onChange={(e) => setContent({ ...content, subtitle: e.target.value })}
+                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
+                            />
+                        </div>
 
-                    {selectedSection === "about" && (
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Content Body (Left Column)</label>
+                            <RichTextEditor
+                                value={content.body}
+                                onChange={(val) => setContent({ ...content, body: val })}
+                            />
+                        </div>
                         <div>
                             <div className="grid gap-4 lg:grid-cols-2">
                                 <div>
@@ -164,13 +171,40 @@ export default function ContentPage() {
                                 onChange={(val) => setContent({ ...content, body2: val })}
                             />
                         </div>
-                    )}
-                </div>
+                    </div>
+                )}
+
 
                 {/* Metadata Inputs for Hero Section */}
                 {selectedSection === "hero" && (
                     <div className="space-y-4 lg:col-span-3 rounded-lg border bg-white p-6 shadow-sm">
                         <h3 className="text-lg font-bold text-gray-800">Hero Media</h3>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Title</label>
+                            <input
+                                type="text"
+                                value={content.title}
+                                onChange={(e) => setContent({ ...content, title: e.target.value })}
+                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700">Subtitle</label>
+                            <input
+                                type="text"
+                                value={content.subtitle}
+                                onChange={(e) => setContent({ ...content, subtitle: e.target.value })}
+                                className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-blue-500"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Content Body (Left Column)</label>
+                            <RichTextEditor
+                                value={content.body}
+                                onChange={(val) => setContent({ ...content, body: val })}
+                            />
+                        </div>
 
                         {/* Video Input */}
                         <div className="space-y-2">
@@ -255,6 +289,106 @@ export default function ContentPage() {
                             {content.metadata?.imageUrl && (
                                 <img src={content.metadata.imageUrl} alt="Preview" className="h-32 w-auto rounded-lg object-cover border" />
                             )}
+                        </div>
+                    </div>
+                )}
+
+                {/* Stats Editor */}
+                {selectedSection === "stats" && (
+                    <div className="space-y-4 lg:col-span-3 rounded-lg border bg-white p-6 shadow-sm">
+                        <h3 className="text-lg font-bold text-gray-800">Population Statistics</h3>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            {/* Families */}
+                            <div className="space-y-2 p-4 border rounded-lg bg-blue-50">
+                                <h4 className="font-semibold text-blue-800">Families (कुटुंब)</h4>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Label</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.families_label || "एकूण कुटुंब"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, families_label: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Value</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.families_value || "450+"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, families_value: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Population */}
+                            <div className="space-y-2 p-4 border rounded-lg bg-green-50">
+                                <h4 className="font-semibold text-green-800">Population (लोकसंख्या)</h4>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Label</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.population_label || "एकूण लोकसंख्या"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, population_label: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Value</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.population_value || "1850"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, population_value: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Male */}
+                            <div className="space-y-2 p-4 border rounded-lg bg-orange-50">
+                                <h4 className="font-semibold text-orange-800">Male (पुरुष)</h4>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Label</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.male_label || "पुरुष"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, male_label: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Value</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.male_value || "940"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, male_value: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Female */}
+                            <div className="space-y-2 p-4 border rounded-lg bg-pink-50">
+                                <h4 className="font-semibold text-pink-800">Female (महिला)</h4>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Label</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.female_label || "महिला"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, female_label: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-medium text-gray-600">Value</label>
+                                    <input
+                                        type="text"
+                                        value={content.metadata?.female_value || "910"}
+                                        onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, female_value: e.target.value } })}
+                                        className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
+                                    />
+                                </div>
+                            </div>
                         </div>
                     </div>
                 )}

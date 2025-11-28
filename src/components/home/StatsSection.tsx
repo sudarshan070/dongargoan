@@ -1,13 +1,35 @@
-import { Users, Home, User, UserCheck } from "lucide-react";
+"use client";
 
-const STATS = [
-    { label: "एकूण कुटुंब", value: "450+", icon: Home, color: "bg-blue-500" },
-    { label: "एकूण लोकसंख्या", value: "1850", icon: Users, color: "bg-green-500" },
-    { label: "पुरुष", value: "940", icon: User, color: "bg-orange-500" },
-    { label: "महिला", value: "910", icon: UserCheck, color: "bg-pink-500" },
+import { Users, Home, User, UserCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+
+const DEFAULT_STATS = [
+    { id: "families", label: "एकूण कुटुंब", value: "450+", icon: Home, color: "bg-blue-500" },
+    { id: "population", label: "एकूण लोकसंख्या", value: "1850", icon: Users, color: "bg-green-500" },
+    { id: "male", label: "पुरुष", value: "940", icon: User, color: "bg-orange-500" },
+    { id: "female", label: "महिला", value: "910", icon: UserCheck, color: "bg-pink-500" },
 ];
 
 export default function StatsSection() {
+    const [stats, setStats] = useState(DEFAULT_STATS);
+
+    useEffect(() => {
+        fetch("/api/content?section=stats")
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.metadata) {
+                    setStats((prevStats) =>
+                        prevStats.map((stat) => ({
+                            ...stat,
+                            value: data.metadata[`${stat.id}_value`] || stat.value,
+                            label: data.metadata[`${stat.id}_label`] || stat.label,
+                        }))
+                    );
+                }
+            })
+            .catch((err) => console.error("Failed to fetch stats:", err));
+    }, []);
+
     return (
         <section className="py-16 bg-slate-50">
             <div className="container mx-auto px-4">
@@ -17,7 +39,7 @@ export default function StatsSection() {
                 </div>
 
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {STATS.map((stat, index) => {
+                    {stats.map((stat, index) => {
                         const Icon = stat.icon;
                         return (
                             <div key={index} className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow border-b-4 border-orange-500">

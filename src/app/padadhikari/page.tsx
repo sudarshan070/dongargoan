@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 interface Staff {
     _id: string;
@@ -77,9 +78,15 @@ export default function PadadhikariPage() {
                         {filteredStaff.length > 0 ? (
                             filteredStaff.map((staff) => (
                                 <div key={staff._id} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
-                                    <div className="aspect-square bg-gray-100">
+                                    <div className="aspect-square bg-gray-100 relative">
                                         {staff.image ? (
-                                            <img src={staff.image} alt={staff.name} className="h-full w-full object-cover" />
+                                            <Image
+                                                src={staff.image}
+                                                alt={staff.name}
+                                                fill
+                                                className="object-cover"
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                                            />
                                         ) : (
                                             <div className="h-full w-full flex items-center justify-center text-gray-400">
                                                 No Image
