@@ -2,8 +2,17 @@
 
 import { useEffect, useState } from "react";
 
+interface StaffMember {
+    _id: string;
+    name: string;
+    title: string;
+    image?: string;
+    type: string;
+    showOnHome: boolean;
+}
+
 export default function PadadhikariSection() {
-    const [staffList, setStaffList] = useState<any[]>([]);
+    const [staffList, setStaffList] = useState<StaffMember[]>([]);
 
     useEffect(() => {
         // Fetch staff
@@ -12,7 +21,7 @@ export default function PadadhikariSection() {
             .then((data) => {
                 if (Array.isArray(data)) {
                     // Filter for 'representative' type and showOnHome
-                    const representatives = data.filter((staff: any) =>
+                    const representatives = data.filter((staff: StaffMember) =>
                         staff.type === 'representative' && staff.showOnHome
                     );
                     setStaffList(representatives);

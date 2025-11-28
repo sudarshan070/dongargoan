@@ -2,9 +2,18 @@
 
 import { useEffect, useState } from "react";
 
+interface StaffMember {
+    _id: string;
+    name: string;
+    title: string;
+    image?: string;
+    type: string;
+    showOnHome: boolean;
+}
+
 export default function StructureSection() {
     const [content, setContent] = useState({ title: "", body: "" });
-    const [staffList, setStaffList] = useState<any[]>([]);
+    const [staffList, setStaffList] = useState<StaffMember[]>([]);
 
     useEffect(() => {
         // Fetch content
@@ -23,7 +32,7 @@ export default function StructureSection() {
                 // Assuming the admin sets the order correctly for Sarpanch, Upsarpanch, Gramsevak
                 if (Array.isArray(data)) {
                     // Filter for 'administrative' type and showOnHome
-                    const administrative = data.filter((staff: any) =>
+                    const administrative = data.filter((staff: StaffMember) =>
                         staff.type === 'administrative' && staff.showOnHome
                     );
                     setStaffList(administrative);

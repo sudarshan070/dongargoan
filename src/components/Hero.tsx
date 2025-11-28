@@ -74,7 +74,7 @@ export default function Hero() {
                     {content.subtitle}
                 </p>
                 <p className="max-w-2xl text-base sm:text-lg text-gray-200 mb-10">
-                    "स्वच्छ गाव, सुंदर गाव, समृद्ध गाव"
+                    &quot;स्वच्छ गाव, सुंदर गाव, समृद्ध गाव&quot;
                 </p>
 
                 <button
