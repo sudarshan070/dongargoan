@@ -66,6 +66,7 @@ export default function AdminLayout({
         { href: "/admin/staff", label: "Staff / Padadhikari", icon: Users },
         { href: "/admin/gallery", label: "Photo Gallery", icon: ImageIcon },
         { href: "/admin/schemes", label: "Schemes & PDFs", icon: FileStack },
+        { href: "/admin/labharthi", label: "Labharthi Lists", icon: Users },
         { href: "/admin/complaints", label: "Complaints", icon: MessageSquare },
         { href: "/admin/settings", label: "Settings", icon: Settings },
     ];
