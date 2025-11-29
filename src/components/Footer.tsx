@@ -98,7 +98,9 @@ export default function Footer() {
             <div className="border-t border-slate-800 bg-slate-950 py-4">
                 <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 text-xs sm:flex-row">
                     <p>© {new Date().getFullYear()} ग्रामपंचायत उटवद. All rights reserved.</p>
-                    <p>Powered by <span className="font-bold text-orange-500">Swaraj Soft</span></p>
+                    <p>Powered by <span className="font-bold text-orange-500">Swaraj SramSoft LLP Jalna</span> {" "} <span>9923227879</span>
+                        {" "} <span>9423227879</span></p>
+
                 </div>
             </div>
         </footer>
