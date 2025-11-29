@@ -10,12 +10,13 @@ export const uploadToCloudinary = async (fileBuffer: Buffer, fileName: string): 
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
-        folder: 'utwad_uploads', // Optional: organize uploads in a folder
-        public_id: fileName.replace(/\.[^/.]+$/, ""), // Remove extension for public_id
+        folder: 'utwad_uploads',
+        public_id: fileName.replace(/\.[^/.]+$/, "").replace(/\s+/g, "_"), // Sanitize public_id
         resource_type: 'auto',
       },
       (error, result) => {
         if (error) {
+          console.error("Cloudinary stream error:", error);
           reject(error);
         } else {
           resolve(result?.secure_url || '');

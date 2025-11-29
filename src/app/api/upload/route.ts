@@ -32,12 +32,22 @@ export async function POST(req: Request) {
         const buffer = Buffer.from(bytes);
 
         // Upload to Cloudinary
-        const filename = file.name;
-        const fileUrl = await uploadToCloudinary(buffer, filename);
+        const filename = file.name.replace(/\s+/g, "_"); // Sanitize filename
+        console.log("Starting upload for:", filename);
 
-        return NextResponse.json({ url: fileUrl });
+        try {
+            const fileUrl = await uploadToCloudinary(buffer, filename);
+            console.log("Upload successful:", fileUrl);
+            return NextResponse.json({ url: fileUrl });
+        } catch (uploadError) {
+            console.error("Cloudinary upload failed:", uploadError);
+            return NextResponse.json({
+                error: "Upload failed",
+                details: uploadError instanceof Error ? uploadError.message : String(uploadError)
+            }, { status: 500 });
+        }
     } catch (error) {
-        console.error("Upload error:", error);
+        console.error("Upload route error:", error);
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }
