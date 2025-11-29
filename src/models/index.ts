@@ -18,10 +18,11 @@ const ContentSchema = new Schema({
     body: { type: String }, // Rich text
     body2: { type: String }, // Second rich text block
     images: [{ type: String }],
-    metadata: { type: Map, of: String }, // Flexible key-value pairs
+    metadata: { type: Schema.Types.Mixed }, // Flexible key-value pairs or JSON objects
 }, { timestamps: true });
 
-export const Content = models.Content || model("Content", ContentSchema);
+if (models.Content) delete models.Content;
+export const Content = model("Content", ContentSchema);
 
 // Staff Schema (Padadhikari)
 const StaffSchema = new Schema({
@@ -66,3 +67,15 @@ const BeneficiarySchema = new Schema({
 }, { timestamps: true });
 
 export const Beneficiary = models.Beneficiary || model("Beneficiary", BeneficiarySchema);
+
+// Complaint Schema (Takrar)
+const ComplaintSchema = new Schema({
+    name: { type: String, required: true },
+    mobile: { type: String, required: true },
+    category: { type: String, required: true }, // e.g., 'पाणीपुरवठा', 'दिवाबत्ती', 'साफसफाई', 'आरोग्य', 'इतर'
+    description: { type: String, required: true },
+    status: { type: String, default: 'Pending', enum: ['Pending', 'Resolved', 'Rejected'] },
+}, { timestamps: true });
+
+if (models.Complaint) delete models.Complaint;
+export const Complaint = model("Complaint", ComplaintSchema);

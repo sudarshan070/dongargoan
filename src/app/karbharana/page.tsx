@@ -3,10 +3,30 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 export default function KarbharanaPage() {
+    const [content, setContent] = useState<any>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch("/api/content?section=karbharana")
+            .then((res) => res.json())
+            .then((data) => {
+                setContent(data);
+                setLoading(false);
+            })
+            .catch((err) => {
+                console.error(err);
+                setLoading(false);
+            });
+    }, []);
+
+    const reports = content?.metadata?.reports || [];
+    const houseTaxQr = content?.metadata?.houseTaxQr;
+    const waterTaxQr = content?.metadata?.waterTaxQr;
+
     return (
         <main className="min-h-screen flex flex-col bg-gray-50">
             <Header />
@@ -18,62 +38,72 @@ export default function KarbharanaPage() {
                 </div>
 
                 <div className="max-w-3xl mx-auto space-y-4">
-                    {/* Accordion 1: Tax Report */}
-                    <Accordion title="वार्षिक कर वसूली अहवाल (2023-24)">
-                        <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-gray-200 border">
-                                <thead className="bg-gray-50">
-                                    <tr>
-                                        <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">तपशील</th>
-                                        <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">घरपट्टी</th>
-                                        <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">पाणीपट्टी</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="bg-white divide-y divide-gray-200">
-                                    <tr>
-                                        <td className="px-4 py-2 text-sm font-medium text-gray-900">मागील बाकी</td>
-                                        <td className="px-4 py-2 text-sm text-gray-500">₹ 0</td>
-                                        <td className="px-4 py-2 text-sm text-gray-500">₹ 0</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="px-4 py-2 text-sm font-medium text-gray-900">चालू मागणी</td>
-                                        <td className="px-4 py-2 text-sm text-gray-500">₹ 0</td>
-                                        <td className="px-4 py-2 text-sm text-gray-500">₹ 0</td>
-                                    </tr>
-                                    <tr>
-                                        <td className="px-4 py-2 text-sm font-medium text-gray-900">एकूण वसूली</td>
-                                        <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ 0</td>
-                                        <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ 0</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </Accordion>
+                    {/* Dynamic Tax Reports */}
+                    {loading ? (
+                        <div className="text-center py-8">Loading reports...</div>
+                    ) : reports.length > 0 ? (
+                        reports.map((report: any, index: number) => (
+                            <Accordion key={index} title={`वार्षिक कर वसूली अहवाल (${report.year})`}>
+                                <div className="overflow-x-auto">
+                                    <table className="min-w-full divide-y divide-gray-200 border">
+                                        <thead className="bg-gray-50">
+                                            <tr>
+                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">तपशील</th>
+                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">घरपट्टी</th>
+                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">पाणीपट्टी</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="bg-white divide-y divide-gray-200">
+                                            <tr>
+                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">मागील बाकी</td>
+                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.houseTax?.prev || 0}</td>
+                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.waterTax?.prev || 0}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">चालू मागणी</td>
+                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.houseTax?.current || 0}</td>
+                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.waterTax?.current || 0}</td>
+                                            </tr>
+                                            <tr>
+                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">एकूण वसूली</td>
+                                                <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ {report.houseTax?.total || 0}</td>
+                                                <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ {report.waterTax?.total || 0}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </Accordion>
+                        ))
+                    ) : (
+                        <div className="text-center py-8 text-gray-500">अहवाल उपलब्ध नाही.</div>
+                    )}
 
                     {/* Accordion 2: Online Payment */}
                     <Accordion title="ऑनलाइन पेमेंट">
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <a
-                                href="#"
-                                target="_blank"
-                                className="flex flex-col items-center justify-center p-6 bg-blue-50 rounded-xl border border-blue-100 hover:bg-blue-100 transition-colors group"
-                            >
-                                <div className="h-12 w-12 bg-blue-500 rounded-full flex items-center justify-center text-white mb-3 group-hover:scale-110 transition-transform">
-                                    <ExternalLink className="h-6 w-6" />
+                            <div className="flex flex-col items-center justify-center p-6 bg-blue-50 rounded-xl border border-blue-100 hover:bg-blue-100 transition-colors group">
+                                <div className="h-32 w-32 bg-white rounded-lg flex items-center justify-center mb-3 overflow-hidden border">
+                                    {houseTaxQr ? (
+                                        <img src={houseTaxQr} alt="House Tax QR" className="h-full w-full object-contain" />
+                                    ) : (
+                                        <ExternalLink className="h-8 w-8 text-blue-300" />
+                                    )}
                                 </div>
                                 <span className="font-bold text-blue-700">घरपट्टी भरा</span>
-                            </a>
+                                <p className="text-xs text-blue-600 mt-1">QR कोड स्कॅन करा</p>
+                            </div>
 
-                            <a
-                                href="#"
-                                target="_blank"
-                                className="flex flex-col items-center justify-center p-6 bg-green-50 rounded-xl border border-green-100 hover:bg-green-100 transition-colors group"
-                            >
-                                <div className="h-12 w-12 bg-green-500 rounded-full flex items-center justify-center text-white mb-3 group-hover:scale-110 transition-transform">
-                                    <ExternalLink className="h-6 w-6" />
+                            <div className="flex flex-col items-center justify-center p-6 bg-green-50 rounded-xl border border-green-100 hover:bg-green-100 transition-colors group">
+                                <div className="h-32 w-32 bg-white rounded-lg flex items-center justify-center mb-3 overflow-hidden border">
+                                    {waterTaxQr ? (
+                                        <img src={waterTaxQr} alt="Water Tax QR" className="h-full w-full object-contain" />
+                                    ) : (
+                                        <ExternalLink className="h-8 w-8 text-green-300" />
+                                    )}
                                 </div>
                                 <span className="font-bold text-green-700">पाणीपट्टी भरा</span>
-                            </a>
+                                <p className="text-xs text-green-600 mt-1">QR कोड स्कॅन करा</p>
+                            </div>
                         </div>
                     </Accordion>
                 </div>

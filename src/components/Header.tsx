@@ -15,6 +15,8 @@ const NAV_ITEMS = [
     { label: "लाभार्थी", href: "/labharthi" },
 ];
 
+import ComplaintModal from "@/components/ComplaintModal";
+
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isTakrarOpen, setIsTakrarOpen] = useState(false);
@@ -139,91 +141,8 @@ export default function Header() {
                 </div>
             </div>
 
-            {/* Takrar Modal */}
-            {isTakrarOpen && (
-                <TakrarModal onClose={() => setIsTakrarOpen(false)} />
-            )}
+            {/* Complaint Modal */}
+            <ComplaintModal isOpen={isTakrarOpen} onClose={() => setIsTakrarOpen(false)} />
         </>
-    );
-}
-
-function TakrarModal({ onClose }: { onClose: () => void }) {
-    const [formData, setFormData] = useState({
-        name: "",
-        mobile: "",
-        type: "पाणीपुरवठा",
-        message: "",
-    });
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // TODO: Implement API call
-        alert("तक्रार नोंदवली गेली आहे. धन्यवाद!");
-        onClose();
-    };
-
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-            <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
-                <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-xl font-bold text-gray-800">तक्रार नोंदवा</h2>
-                    <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
-                        <X className="h-6 w-6" />
-                    </button>
-                </div>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">नाव</label>
-                        <input
-                            type="text"
-                            required
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">मोबाईल नंबर</label>
-                        <input
-                            type="tel"
-                            required
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none"
-                            value={formData.mobile}
-                            onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">तक्रार प्रकार</label>
-                        <select
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none"
-                            value={formData.type}
-                            onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                        >
-                            <option>पाणीपुरवठा</option>
-                            <option>दिवाबत्ती</option>
-                            <option>साफसफाई</option>
-                            <option>आरोग्य</option>
-                            <option>इतर</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">सविस्तर माहिती</label>
-                        <textarea
-                            rows={3}
-                            required
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none"
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        />
-                    </div>
-                    <button
-                        type="submit"
-                        className="w-full rounded-md bg-orange-600 px-4 py-2 text-white font-bold hover:bg-orange-700"
-                    >
-                        सबमिट करा
-                    </button>
-                </form>
-            </div>
-        </div>
     );
 }

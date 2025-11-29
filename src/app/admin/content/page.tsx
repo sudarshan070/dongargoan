@@ -8,6 +8,7 @@ const SECTIONS = [
     { id: "hero", label: "Home Page Hero" },
     { id: "about", label: "About Gram Panchayat" },
     { id: "stats", label: "Statistics" },
+    { id: "karbharana", label: "Tax Payment (Karbharana)" },
 ];
 
 export default function ContentPage() {
@@ -19,7 +20,7 @@ export default function ContentPage() {
         subtitle2: string;
         body: string;
         body2: string;
-        metadata: Record<string, string>;
+        metadata: any; // Changed to any to support complex objects like reports
     }>({
         title: "",
         title2: "",
@@ -388,6 +389,252 @@ export default function ContentPage() {
                                         className="mt-1 block w-full rounded-md border border-gray-300 px-2 py-1 text-sm"
                                     />
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Karbharana Editor */}
+                {selectedSection === "karbharana" && (
+                    <div className="space-y-6 lg:col-span-3">
+                        {/* QR Codes */}
+                        <div className="rounded-lg border bg-white p-6 shadow-sm">
+                            <h3 className="text-lg font-bold text-gray-800 mb-4">Payment QR Codes</h3>
+                            <div className="grid gap-6 md:grid-cols-2">
+                                {/* House Tax QR */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-gray-700">House Tax QR (घरपट्टी)</label>
+                                    <div className="flex flex-col gap-2">
+                                        <input
+                                            type="text"
+                                            value={content.metadata?.houseTaxQr || ""}
+                                            onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, houseTaxQr: e.target.value } })}
+                                            placeholder="Image URL"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={async (e) => {
+                                                const file = e.target.files?.[0];
+                                                if (!file) return;
+                                                const formData = new FormData();
+                                                formData.append("file", file);
+                                                const toastId = toast.loading("Uploading QR...");
+                                                try {
+                                                    const res = await fetch("/api/upload", { method: "POST", body: formData });
+                                                    const data = await res.json();
+                                                    if (data.url) {
+                                                        setContent((prev) => ({ ...prev, metadata: { ...prev.metadata, houseTaxQr: data.url } }));
+                                                        toast.success("QR uploaded", { id: toastId });
+                                                    } else {
+                                                        toast.error("Upload failed", { id: toastId });
+                                                    }
+                                                } catch (err) {
+                                                    toast.error("Upload error", { id: toastId });
+                                                }
+                                            }}
+                                            className="text-sm text-gray-500"
+                                        />
+                                        {content.metadata?.houseTaxQr && (
+                                            <img src={content.metadata.houseTaxQr} alt="House Tax QR" className="h-32 w-32 object-contain border rounded" />
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Water Tax QR */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-gray-700">Water Tax QR (पाणीपट्टी)</label>
+                                    <div className="flex flex-col gap-2">
+                                        <input
+                                            type="text"
+                                            value={content.metadata?.waterTaxQr || ""}
+                                            onChange={(e) => setContent({ ...content, metadata: { ...content.metadata, waterTaxQr: e.target.value } })}
+                                            placeholder="Image URL"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={async (e) => {
+                                                const file = e.target.files?.[0];
+                                                if (!file) return;
+                                                const formData = new FormData();
+                                                formData.append("file", file);
+                                                const toastId = toast.loading("Uploading QR...");
+                                                try {
+                                                    const res = await fetch("/api/upload", { method: "POST", body: formData });
+                                                    const data = await res.json();
+                                                    if (data.url) {
+                                                        setContent((prev) => ({ ...prev, metadata: { ...prev.metadata, waterTaxQr: data.url } }));
+                                                        toast.success("QR uploaded", { id: toastId });
+                                                    } else {
+                                                        toast.error("Upload failed", { id: toastId });
+                                                    }
+                                                } catch (err) {
+                                                    toast.error("Upload error", { id: toastId });
+                                                }
+                                            }}
+                                            className="text-sm text-gray-500"
+                                        />
+                                        {content.metadata?.waterTaxQr && (
+                                            <img src={content.metadata.waterTaxQr} alt="Water Tax QR" className="h-32 w-32 object-contain border rounded" />
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Tax Reports */}
+                        <div className="rounded-lg border bg-white p-6 shadow-sm">
+                            <div className="flex justify-between items-center mb-4">
+                                <h3 className="text-lg font-bold text-gray-800">Tax Reports</h3>
+                                <button
+                                    onClick={() => {
+                                        const reports = content.metadata?.reports || [];
+                                        setContent({
+                                            ...content,
+                                            metadata: {
+                                                ...content.metadata,
+                                                reports: [...reports, {
+                                                    year: "",
+                                                    houseTax: { prev: "0", current: "0", total: "0" },
+                                                    waterTax: { prev: "0", current: "0", total: "0" }
+                                                }]
+                                            }
+                                        });
+                                    }}
+                                    className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
+                                >
+                                    + Add Report
+                                </button>
+                            </div>
+
+                            <div className="space-y-4">
+                                {(content.metadata?.reports || []).map((report: any, index: number) => (
+                                    <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                                        <div className="flex justify-between items-center mb-4">
+                                            <div className="flex items-center gap-2">
+                                                <label className="text-sm font-medium">Year:</label>
+                                                <input
+                                                    type="text"
+                                                    value={report.year}
+                                                    onChange={(e) => {
+                                                        const newReports = [...(content.metadata?.reports || [])];
+                                                        newReports[index].year = e.target.value;
+                                                        setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                    }}
+                                                    placeholder="e.g. 2023-24"
+                                                    className="border rounded px-2 py-1 text-sm"
+                                                />
+                                            </div>
+                                            <button
+                                                onClick={() => {
+                                                    const newReports = [...(content.metadata?.reports || [])];
+                                                    newReports.splice(index, 1);
+                                                    setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                }}
+                                                className="text-red-600 hover:text-red-800 text-sm"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+
+                                        <div className="grid md:grid-cols-2 gap-4">
+                                            {/* House Tax */}
+                                            <div className="bg-white p-3 rounded border">
+                                                <h4 className="font-medium text-sm mb-2 text-blue-800">House Tax (घरपट्टी)</h4>
+                                                <div className="grid grid-cols-3 gap-2">
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Previous</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.houseTax?.prev || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].houseTax = { ...newReports[index].houseTax, prev: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Current</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.houseTax?.current || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].houseTax = { ...newReports[index].houseTax, current: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Total</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.houseTax?.total || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].houseTax = { ...newReports[index].houseTax, total: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Water Tax */}
+                                            <div className="bg-white p-3 rounded border">
+                                                <h4 className="font-medium text-sm mb-2 text-green-800">Water Tax (पाणीपट्टी)</h4>
+                                                <div className="grid grid-cols-3 gap-2">
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Previous</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.waterTax?.prev || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].waterTax = { ...newReports[index].waterTax, prev: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Current</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.waterTax?.current || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].waterTax = { ...newReports[index].waterTax, current: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className="text-xs text-gray-500">Total</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.waterTax?.total || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].waterTax = { ...newReports[index].waterTax, total: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
