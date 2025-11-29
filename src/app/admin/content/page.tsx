@@ -434,7 +434,7 @@ export default function ContentPage() {
                                                     toast.error("Upload error", { id: toastId });
                                                 }
                                             }}
-                                            className="text-sm text-gray-500"
+                                            className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
                                         />
                                         {content.metadata?.houseTaxQr && (
                                             <img src={content.metadata.houseTaxQr} alt="House Tax QR" className="h-32 w-32 object-contain border rounded" />
@@ -475,7 +475,7 @@ export default function ContentPage() {
                                                     toast.error("Upload error", { id: toastId });
                                                 }
                                             }}
-                                            className="text-sm text-gray-500"
+                                            className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
                                         />
                                         {content.metadata?.waterTaxQr && (
                                             <img src={content.metadata.waterTaxQr} alt="Water Tax QR" className="h-32 w-32 object-contain border rounded" />

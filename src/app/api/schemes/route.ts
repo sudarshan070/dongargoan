@@ -42,6 +42,13 @@ export async function POST(req: Request) {
 
         await dbConnect();
         const body = await req.json();
+
+        // Handle bulk creation
+        if (Array.isArray(body)) {
+            const schemes = await Scheme.insertMany(body);
+            return NextResponse.json(schemes);
+        }
+
         const scheme = await Scheme.create(body);
         return NextResponse.json(scheme);
     } catch (error) {

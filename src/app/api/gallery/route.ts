@@ -87,3 +87,29 @@ export async function PUT(req: Request) {
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }
+
+export async function PATCH(req: Request) {
+    try {
+        if (!(await isAuthenticated())) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
+
+        await dbConnect();
+        const body = await req.json();
+        const { id, imageUrl } = body;
+
+        if (!id || !imageUrl) {
+            return NextResponse.json({ error: "ID and Image URL required" }, { status: 400 });
+        }
+
+        const gallery = await Gallery.findByIdAndUpdate(
+            id,
+            { $pull: { images: { url: imageUrl } } },
+            { new: true }
+        );
+
+        return NextResponse.json(gallery);
+    } catch (error) {
+        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    }
+}

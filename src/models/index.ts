@@ -54,6 +54,8 @@ const SchemeSchema = new Schema({
     description: { type: String },
     slug: { type: String, required: true, unique: true },
     content: { type: String }, // Rich text
+    isExternal: { type: Boolean, default: false },
+    link: { type: String },
 }, { timestamps: true });
 
 export const Scheme = models.Scheme || model("Scheme", SchemeSchema);

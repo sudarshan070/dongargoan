@@ -117,6 +117,38 @@ export default function GalleryPage() {
         }
     };
 
+    const handleDeleteImage = async (galleryId: string, imageUrl: string) => {
+        if (!confirm("Delete this image?")) return;
+        try {
+            const res = await fetch("/api/gallery", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: galleryId, imageUrl }),
+            });
+
+            if (res.ok) {
+                toast.success("Image deleted");
+                fetchGalleries();
+                // Update local state if viewing gallery
+                if (selectedGalleryId === galleryId) {
+                    const updatedGalleries = galleries.map(g => {
+                        if (g._id === galleryId) {
+                            return { ...g, images: g.images.filter(img => img.url !== imageUrl) };
+                        }
+                        return g;
+                    });
+                    setGalleries(updatedGalleries);
+                }
+            } else {
+                throw new Error("Failed to delete image");
+            }
+        } catch (error) {
+            toast.error("Failed to delete image");
+        }
+    };
+
+    const [viewingGallery, setViewingGallery] = useState<GalleryItem | null>(null);
+
     return (
         <div className="space-y-6">
             <h1 className="text-2xl font-bold text-gray-800">Photo Gallery Management</h1>
@@ -129,6 +161,47 @@ export default function GalleryPage() {
                 accept="image/*"
                 onChange={handleImageUpload}
             />
+
+            {/* Image Management Modal */}
+            {viewingGallery && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                    <div className="w-full max-w-4xl rounded-lg bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+                        <div className="mb-4 flex items-center justify-between">
+                            <h2 className="text-xl font-bold">{viewingGallery.title} - Manage Photos</h2>
+                            <button
+                                onClick={() => setViewingGallery(null)}
+                                className="rounded-full p-1 hover:bg-gray-100"
+                            >
+                                <X className="h-6 w-6" />
+                            </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                            {galleries.find(g => g._id === viewingGallery._id)?.images.map((img, idx) => (
+                                <div key={idx} className="relative group aspect-square rounded-lg border overflow-hidden">
+                                    <img src={img.url} alt="" className="h-full w-full object-cover" />
+                                    <button
+                                        onClick={() => handleDeleteImage(viewingGallery._id, img.url)}
+                                        className="absolute top-2 right-2 rounded-full bg-white/90 p-1.5 text-red-600 opacity-0 shadow-sm transition-opacity hover:bg-white group-hover:opacity-100"
+                                        title="Delete Image"
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                    </button>
+                                </div>
+                            ))}
+
+                            {/* Add Photo Button in Modal */}
+                            <button
+                                onClick={() => handleFileSelect(viewingGallery._id)}
+                                className="flex aspect-square flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50"
+                            >
+                                <Plus className="h-8 w-8 text-gray-400" />
+                                <span className="mt-2 text-sm text-gray-500">Add Photo</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Create New Gallery */}
             <div className="rounded-lg border bg-white p-6 shadow-sm">
@@ -179,11 +252,16 @@ export default function GalleryPage() {
                         </div>
 
                         <div className="mt-auto pt-4 border-t flex justify-between items-center">
-                            <span className="text-sm text-gray-500">{gallery.images.length} photos</span>
+                            <button
+                                onClick={() => setViewingGallery(gallery)}
+                                className="text-sm cursor-pointer font-medium text-blue-600 hover:text-blue-700"
+                            >
+                                View Photos ({gallery.images.length})
+                            </button>
                             <button
                                 onClick={() => handleFileSelect(gallery._id)}
                                 disabled={uploading === gallery._id}
-                                className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50"
+                                className="flex items-center gap-2 cursor-pointer text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50"
                             >
                                 {uploading === gallery._id ? (
                                     "Uploading..."
