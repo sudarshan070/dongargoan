@@ -8,7 +8,7 @@ async function seed() {
         await dbConnect();
 
         const username = process.env.ADMIN_USERNAME || "admin";
-        const password = process.env.ADMIN_PASSWORD || "admin123";
+        const password = process.env.ADMIN_PASSWORD || "adminsaygoan@123";
 
         const existingUser = await User.findOne({ username });
         if (existingUser) {
