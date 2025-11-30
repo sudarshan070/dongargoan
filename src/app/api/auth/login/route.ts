@@ -20,9 +20,10 @@ export async function POST(req: Request) {
 
         const adminUsername = process.env.ADMIN_USERNAME;
         const adminPassword = process.env.ADMIN_PASSWORD;
+        const jwtSecret = process.env.JWT_SECRET;
 
-        if (!adminUsername || !adminPassword) {
-            console.error("Admin credentials not set in environment variables");
+        if (!adminUsername || !adminPassword || !jwtSecret) {
+            console.error("Admin credentials or JWT secret not set in environment variables");
             return NextResponse.json({ error: "Server configuration error" }, { status: 500 });
         }
 
