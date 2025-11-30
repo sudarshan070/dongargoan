@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    template: "ग्रामपंचायत सांयगाव | %s",
-    default: "ग्रामपंचायत सांयगाव",
+    template: "ग्रामपंचायत डोंगरगांव (सा) | %s",
+    default: "ग्रामपंचायत डोंगरगांव (सा)",
   },
   description: "Grampanchayat Utwad Official Website",
 };

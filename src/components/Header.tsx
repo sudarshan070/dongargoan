@@ -21,9 +21,9 @@ import ComplaintModal from "@/components/ComplaintModal";
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isTakrarOpen, setIsTakrarOpen] = useState(false);
-    const [marqueeText, setMarqueeText] = useState("ग्रामपंचायत सांयगाव, ता बदनापूर, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.");
+    const [marqueeText, setMarqueeText] = useState("ग्रामपंचायत डोंगरगांव (सा), ता बदनापूर, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.");
     const [gpInfo, setGpInfo] = useState({
-        name: "ग्रामपंचायत सांयगाव",
+        name: "ग्रामपंचायत डोंगरगांव (सा)",
         address: "ता बदनापूर, जि. जालना"
     });
 
@@ -35,7 +35,7 @@ export default function Header() {
                     if (data.title) setMarqueeText(data.title);
                     if (data.metadata) {
                         setGpInfo({
-                            name: data.metadata.gpName || "ग्रामपंचायत सांयगाव",
+                            name: data.metadata.gpName || "ग्रामपंचायत डोंगरगांव (सा)",
                             address: data.metadata.gpAddress || "ता बदनापूर, जि. जालना"
                         });
                     }

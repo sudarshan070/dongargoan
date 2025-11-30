@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { User } from "../src/models";
 
-const MONGODB_URI = "mongodb://127.0.0.1:27017/saygoan";
+const MONGODB_URI = "mongodb://127.0.0.1:27017/dongargoan";
 
 async function diagnose() {
     console.log("Attempting to connect to MongoDB at:", MONGODB_URI);
