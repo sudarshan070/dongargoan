@@ -45,29 +45,51 @@ export default function KarbharanaPage() {
                         reports.map((report: any, index: number) => (
                             <Accordion key={index} title={`वार्षिक कर वसूली अहवाल (${report.year})`}>
                                 <div className="overflow-x-auto">
-                                    <table className="min-w-full divide-y divide-gray-200 border">
+                                    <table className="min-w-full divide-y divide-gray-200 border text-center">
                                         <thead className="bg-gray-50">
                                             <tr>
-                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">तपशील</th>
-                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">घरपट्टी</th>
-                                                <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">पाणीपट्टी</th>
+                                                <th colSpan={3} className="px-2 py-2 text-xs font-bold text-gray-700 uppercase border-r border-b">घर कर (House Tax)</th>
+                                                <th colSpan={3} className="px-2 py-2 text-xs font-bold text-gray-700 uppercase border-r border-b">दिवा कर (Light Tax)</th>
+                                                <th colSpan={3} className="px-2 py-2 text-xs font-bold text-gray-700 uppercase border-r border-b">आरोग्य कर (Health Tax)</th>
+                                                <th colSpan={3} className="px-2 py-2 text-xs font-bold text-gray-700 uppercase border-b">पाणी कर (Water Tax)</th>
+                                            </tr>
+                                            <tr className="bg-gray-100">
+                                                {/* House Tax Sub-headers */}
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">थकबाकी</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">चालू</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">एकूण</th>
+                                                {/* Light Tax Sub-headers */}
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">थकबाकी</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">चालू</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">एकूण</th>
+                                                {/* Health Tax Sub-headers */}
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">थकबाकी</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">चालू</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">एकूण</th>
+                                                {/* Water Tax Sub-headers */}
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">थकबाकी</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500 border-r">चालू</th>
+                                                <th className="px-2 py-1 text-[10px] font-medium text-gray-500">एकूण</th>
                                             </tr>
                                         </thead>
                                         <tbody className="bg-white divide-y divide-gray-200">
                                             <tr>
-                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">मागील बाकी</td>
-                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.houseTax?.prev || 0}</td>
-                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.waterTax?.prev || 0}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">चालू मागणी</td>
-                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.houseTax?.current || 0}</td>
-                                                <td className="px-4 py-2 text-sm text-gray-500">₹ {report.waterTax?.current || 0}</td>
-                                            </tr>
-                                            <tr>
-                                                <td className="px-4 py-2 text-sm font-medium text-gray-900">एकूण वसूली</td>
-                                                <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ {report.houseTax?.total || 0}</td>
-                                                <td className="px-4 py-2 text-sm text-green-600 font-bold">₹ {report.waterTax?.total || 0}</td>
+                                                {/* House Tax Data */}
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.houseTax?.prev || 0}</td>
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.houseTax?.current || 0}</td>
+                                                <td className="px-2 py-2 text-sm font-bold text-gray-900 border-r">{report.houseTax?.total || 0}</td>
+                                                {/* Light Tax Data */}
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.lightTax?.prev || 0}</td>
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.lightTax?.current || 0}</td>
+                                                <td className="px-2 py-2 text-sm font-bold text-gray-900 border-r">{report.lightTax?.total || 0}</td>
+                                                {/* Health Tax Data */}
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.healthTax?.prev || 0}</td>
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.healthTax?.current || 0}</td>
+                                                <td className="px-2 py-2 text-sm font-bold text-gray-900 border-r">{report.healthTax?.total || 0}</td>
+                                                {/* Water Tax Data */}
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.waterTax?.prev || 0}</td>
+                                                <td className="px-2 py-2 text-sm text-gray-700 border-r">{report.waterTax?.current || 0}</td>
+                                                <td className="px-2 py-2 text-sm font-bold text-gray-900">{report.waterTax?.total || 0}</td>
                                             </tr>
                                         </tbody>
                                     </table>

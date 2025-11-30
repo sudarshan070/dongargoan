@@ -1,19 +1,44 @@
+
 "use client";
 
-import Link from "next/link";
-import { MapPin, Phone, Mail, Facebook, Twitter, Youtube, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
-import LogoStrip from "@/components/LogoStrip";
+import Link from "next/link";
+import { Facebook, Twitter, Youtube, Instagram, MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+
+interface LinkItem {
+    label: string;
+    url: string;
+}
+
+interface FooterSettings {
+    gpName: string;
+    address: string;
+    phone: string;
+    email: string;
+    facebook: string;
+    twitter: string;
+    youtube: string;
+    instagram: string;
+    mapUrl: string;
+    importantLinks: LinkItem[];
+    usefulLinks: LinkItem[];
+    developerName?: string;
+    developerUrl?: string;
+}
 
 export default function Footer() {
-    const [settings, setSettings] = useState({
-        address: "मु. पो. उटवद, ता जालना, जि. जालना - ४२५३०१",
-        phone: "+91 98765 43210",
-        email: "contact@utwadgp.in",
-        facebook: "#",
-        twitter: "#",
-        youtube: "#",
-        instagram: "#",
+    const [settings, setSettings] = useState<FooterSettings>({
+        gpName: "ग्रामपंचायत उटवद",
+        address: "ता जालना, जि. जालना",
+        phone: "",
+        email: "",
+        facebook: "",
+        twitter: "",
+        youtube: "",
+        instagram: "",
+        mapUrl: "",
+        importantLinks: [] as LinkItem[],
+        usefulLinks: [] as LinkItem[],
     });
 
     useEffect(() => {
@@ -21,86 +46,139 @@ export default function Footer() {
             .then((res) => res.json())
             .then((data) => {
                 if (data && data.metadata) {
-                    setSettings((prev) => ({
-                        ...prev,
-                        address: data.metadata.address || prev.address,
-                        phone: data.metadata.phone || prev.phone,
-                        email: data.metadata.email || prev.email,
-                        facebook: data.metadata.facebook || prev.facebook,
-                        twitter: data.metadata.twitter || prev.twitter,
-                        youtube: data.metadata.youtube || prev.youtube,
-                        instagram: data.metadata.instagram || prev.instagram,
-                    }));
+                    setSettings({
+                        gpName: data.metadata.gpName || "ग्रामपंचायत उटवद",
+                        address: data.metadata.address || "ता जालना, जि. जालना",
+                        phone: data.metadata.phone || "",
+                        email: data.metadata.email || "",
+                        facebook: data.metadata.facebook || "",
+                        twitter: data.metadata.twitter || "",
+                        youtube: data.metadata.youtube || "",
+                        instagram: data.metadata.instagram || "",
+                        mapUrl: data.metadata.mapUrl || "",
+                        importantLinks: data.metadata.importantLinks || [],
+                        usefulLinks: data.metadata.usefulLinks || [],
+                    });
                 }
             })
             .catch((err) => console.error(err));
     }, []);
 
+    const defaultImportantLinks = [
+        { label: "आमच्याबद्दल", url: "/about" },
+        { label: "पदाधिकारी", url: "/padadhikari" },
+        { label: "कर भरणा", url: "/karbharana" },
+        { label: "फोटो गॅलरी", url: "/gallery" },
+    ];
+
+    const defaultUsefulLinks = [
+        { label: "महाराष्ट्र शासन", url: "https://maharashtra.gov.in" },
+        { label: "ग्रामविकास विभाग", url: "https://rdd.maharashtra.gov.in" },
+        { label: "जिल्हाधिकारी कार्यालय", url: "https://jalna.gov.in" },
+    ];
+
+    const importantLinks = settings.importantLinks.length > 0 ? settings.importantLinks : defaultImportantLinks;
+    const usefulLinks = settings.usefulLinks.length > 0 ? settings.usefulLinks : defaultUsefulLinks;
+
     return (
-        <footer className="bg-slate-900 text-slate-300">
-            <LogoStrip />
+        <footer className="bg-gray-900 text-gray-300">
+            {/* Main Footer Content */}
             <div className="container mx-auto px-4 py-12">
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-                    {/* Column 1: Important Links */}
+                    {/* Column 1: About */}
+                    <div>
+                        <h3 className="mb-4 text-xl font-bold text-white">{settings.gpName}</h3>
+                        <p className="mb-4 text-sm leading-relaxed text-gray-400">
+                            गावाच्या सर्वांगीण विकासासाठी कटिबद्ध. पारदर्शक कारभार आणि लोकाभिमुख प्रशासन.
+                        </p>
+                        <div className="flex space-x-4">
+                            {settings.facebook && (
+                                <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+                                    <Facebook className="h-5 w-5" />
+                                </a>
+                            )}
+                            {settings.twitter && (
+                                <a href={settings.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+                                    <Twitter className="h-5 w-5" />
+                                </a>
+                            )}
+                            {settings.youtube && (
+                                <a href={settings.youtube} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+                                    <Youtube className="h-5 w-5" />
+                                </a>
+                            )}
+                            {settings.instagram && (
+                                <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+                                    <Instagram className="h-5 w-5" />
+                                </a>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Column 2: Important Links */}
                     <div>
                         <h3 className="mb-4 text-lg font-bold text-white">महत्त्वाच्या लिंक</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="/about" className="hover:text-orange-400">आमच्याबद्दल</Link></li>
-                            <li><Link href="/padadhikari" className="hover:text-orange-400">पदाधिकारी</Link></li>
-                            <li><Link href="/karbharana" className="hover:text-orange-400">कर भरणा</Link></li>
-                            <li><Link href="/gallery" className="hover:text-orange-400">फोटो गॅलरी</Link></li>
+                            {importantLinks.map((link, index) => (
+                                <li key={index}>
+                                    <Link href={link.url} className="hover:text-orange-400 flex items-center gap-2 transition-colors">
+                                        <ArrowRight className="h-3 w-3" />
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    {/* Column 2: Useful Links */}
+                    {/* Column 3: Useful Links */}
                     <div>
                         <h3 className="mb-4 text-lg font-bold text-white">उपयुक्त लिंक</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><a href="https://maharashtra.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400">महाराष्ट्र शासन</a></li>
-                            <li><a href="https://rdd.maharashtra.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400">ग्रामविकास विभाग</a></li>
-                            <li><a href="https://jalna.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400">जिल्हाधिकारी कार्यालय</a></li>
+                            {usefulLinks.map((link, index) => (
+                                <li key={index}>
+                                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 flex items-center gap-2 transition-colors">
+                                        <ArrowRight className="h-3 w-3" />
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    {/* Column 3: Social Media */}
-                    <div>
-                        <h3 className="mb-4 text-lg font-bold text-white">सोशल मीडिया</h3>
-                        <div className="flex gap-4">
-                            {settings.facebook && <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-blue-500"><Facebook className="h-6 w-6" /></a>}
-                            {settings.twitter && <a href={settings.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400"><Twitter className="h-6 w-6" /></a>}
-                            {settings.youtube && <a href={settings.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-red-600"><Youtube className="h-6 w-6" /></a>}
-                            {settings.instagram && <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-pink-600"><Instagram className="h-6 w-6" /></a>}
-                        </div>
-                    </div>
-
-                    {/* Column 4: Contact & Address */}
+                    {/* Column 4: Contact Info */}
                     <div>
                         <h3 className="mb-4 text-lg font-bold text-white">संपर्क</h3>
-                        <div className="space-y-3 text-sm">
-                            <div className="flex items-start gap-3">
-                                <MapPin className="h-5 w-5 shrink-0 text-orange-500" />
-                                <p className="whitespace-pre-line">{settings.address}</p>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Phone className="h-5 w-5 shrink-0 text-orange-500" />
-                                <p>{settings.phone}</p>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Mail className="h-5 w-5 shrink-0 text-orange-500" />
-                                <p>{settings.email}</p>
-                            </div>
-                        </div>
+                        <ul className="space-y-4 text-sm">
+                            <li className="flex items-start gap-3">
+                                <MapPin className="h-5 w-5 flex-shrink-0 text-orange-500" />
+                                <span>{settings.address}</span>
+                            </li>
+                            {settings.phone && (
+                                <li className="flex items-center gap-3">
+                                    <Phone className="h-5 w-5 flex-shrink-0 text-orange-500" />
+                                    <a href={`tel:${settings.phone} `} className="hover:text-white transition-colors">
+                                        {settings.phone}
+                                    </a>
+                                </li>
+                            )}
+                            {settings.email && (
+                                <li className="flex items-center gap-3">
+                                    <Mail className="h-5 w-5 flex-shrink-0 text-orange-500" />
+                                    <a href={`mailto:${settings.email} `} className="hover:text-white transition-colors">
+                                        {settings.email}
+                                    </a>
+                                </li>
+                            )}
+                        </ul>
                     </div>
                 </div>
             </div>
 
-            {/* Bottom Footer */}
-            <div className="border-t border-slate-800 bg-slate-950 py-4">
-                <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 text-xs sm:flex-row">
-                    <p>© {new Date().getFullYear()} ग्रामपंचायत उटवद. All rights reserved.</p>
-                    <p>Powered by <span className="font-bold text-orange-500">Swaraj SramSoft LLP Jalna</span> {" "} <span>9923227879</span>
-                        {" "} <span>9423227879</span></p>
-
+            {/* Bottom Bar */}
+            <div className="border-t border-gray-800 bg-gray-950 py-6">
+                <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                    <p>© {new Date().getFullYear()} {settings.gpName}. All rights reserved.</p>
+                    <p>Designed & Developed by <a href={settings?.developerUrl || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{settings?.developerName || "Panchayat Management System"}</a></p>
                 </div>
             </div>
         </footer>

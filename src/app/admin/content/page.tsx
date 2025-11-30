@@ -488,7 +488,7 @@ export default function ContentPage() {
                         {/* Tax Reports */}
                         <div className="rounded-lg border bg-white p-6 shadow-sm">
                             <div className="flex justify-between items-center mb-4">
-                                <h3 className="text-lg font-bold text-gray-800">Tax Reports</h3>
+                                <h3 className="text-lg font-bold text-gray-800">Tax Reports (Detailed Table)</h3>
                                 <button
                                     onClick={() => {
                                         const reports = content.metadata?.reports || [];
@@ -499,6 +499,8 @@ export default function ContentPage() {
                                                 reports: [...reports, {
                                                     year: "",
                                                     houseTax: { prev: "0", current: "0", total: "0" },
+                                                    lightTax: { prev: "0", current: "0", total: "0" },
+                                                    healthTax: { prev: "0", current: "0", total: "0" },
                                                     waterTax: { prev: "0", current: "0", total: "0" }
                                                 }]
                                             }
@@ -510,7 +512,7 @@ export default function ContentPage() {
                                 </button>
                             </div>
 
-                            <div className="space-y-4">
+                            <div className="space-y-6">
                                 {(content.metadata?.reports || []).map((report: any, index: number) => (
                                     <div key={index} className="border rounded-lg p-4 bg-gray-50">
                                         <div className="flex justify-between items-center mb-4">
@@ -540,13 +542,13 @@ export default function ContentPage() {
                                             </button>
                                         </div>
 
-                                        <div className="grid md:grid-cols-2 gap-4">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                                             {/* House Tax */}
                                             <div className="bg-white p-3 rounded border">
-                                                <h4 className="font-medium text-sm mb-2 text-blue-800">House Tax (घरपट्टी)</h4>
-                                                <div className="grid grid-cols-3 gap-2">
-                                                    <div>
-                                                        <label className="text-xs text-gray-500">Previous</label>
+                                                <h4 className="font-medium text-sm mb-2 text-blue-800 border-b pb-1">House Tax (घर कर)</h4>
+                                                <div className="space-y-2">
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Arrears (थकबाकी)</label>
                                                         <input
                                                             type="text"
                                                             value={report.houseTax?.prev || "0"}
@@ -555,11 +557,11 @@ export default function ContentPage() {
                                                                 newReports[index].houseTax = { ...newReports[index].houseTax, prev: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
                                                         />
                                                     </div>
-                                                    <div>
-                                                        <label className="text-xs text-gray-500">Current</label>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Current (चालू)</label>
                                                         <input
                                                             type="text"
                                                             value={report.houseTax?.current || "0"}
@@ -568,11 +570,11 @@ export default function ContentPage() {
                                                                 newReports[index].houseTax = { ...newReports[index].houseTax, current: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
                                                         />
                                                     </div>
-                                                    <div>
-                                                        <label className="text-xs text-gray-500">Total</label>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs font-medium text-gray-700">Total (एकूण)</label>
                                                         <input
                                                             type="text"
                                                             value={report.houseTax?.total || "0"}
@@ -581,7 +583,99 @@ export default function ContentPage() {
                                                                 newReports[index].houseTax = { ...newReports[index].houseTax, total: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right font-medium"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Light Tax */}
+                                            <div className="bg-white p-3 rounded border">
+                                                <h4 className="font-medium text-sm mb-2 text-yellow-800 border-b pb-1">Light Tax (दिवा कर)</h4>
+                                                <div className="space-y-2">
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Arrears</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.lightTax?.prev || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].lightTax = { ...newReports[index].lightTax, prev: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
+                                                        />
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Current</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.lightTax?.current || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].lightTax = { ...newReports[index].lightTax, current: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
+                                                        />
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs font-medium text-gray-700">Total</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.lightTax?.total || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].lightTax = { ...newReports[index].lightTax, total: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right font-medium"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Health Tax */}
+                                            <div className="bg-white p-3 rounded border">
+                                                <h4 className="font-medium text-sm mb-2 text-red-800 border-b pb-1">Health Tax (आरोग्य कर)</h4>
+                                                <div className="space-y-2">
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Arrears</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.healthTax?.prev || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].healthTax = { ...newReports[index].healthTax, prev: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
+                                                        />
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Current</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.healthTax?.current || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].healthTax = { ...newReports[index].healthTax, current: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
+                                                        />
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs font-medium text-gray-700">Total</label>
+                                                        <input
+                                                            type="text"
+                                                            value={report.healthTax?.total || "0"}
+                                                            onChange={(e) => {
+                                                                const newReports = [...(content.metadata?.reports || [])];
+                                                                newReports[index].healthTax = { ...newReports[index].healthTax, total: e.target.value };
+                                                                setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
+                                                            }}
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right font-medium"
                                                         />
                                                     </div>
                                                 </div>
@@ -589,10 +683,10 @@ export default function ContentPage() {
 
                                             {/* Water Tax */}
                                             <div className="bg-white p-3 rounded border">
-                                                <h4 className="font-medium text-sm mb-2 text-green-800">Water Tax (पाणीपट्टी)</h4>
-                                                <div className="grid grid-cols-3 gap-2">
-                                                    <div>
-                                                        <label className="text-xs text-gray-500">Previous</label>
+                                                <h4 className="font-medium text-sm mb-2 text-green-800 border-b pb-1">Water Tax (पाणी कर)</h4>
+                                                <div className="space-y-2">
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs text-gray-500">Arrears</label>
                                                         <input
                                                             type="text"
                                                             value={report.waterTax?.prev || "0"}
@@ -601,10 +695,10 @@ export default function ContentPage() {
                                                                 newReports[index].waterTax = { ...newReports[index].waterTax, prev: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
                                                         />
                                                     </div>
-                                                    <div>
+                                                    <div className="flex justify-between items-center">
                                                         <label className="text-xs text-gray-500">Current</label>
                                                         <input
                                                             type="text"
@@ -614,11 +708,11 @@ export default function ContentPage() {
                                                                 newReports[index].waterTax = { ...newReports[index].waterTax, current: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right"
                                                         />
                                                     </div>
-                                                    <div>
-                                                        <label className="text-xs text-gray-500">Total</label>
+                                                    <div className="flex justify-between items-center">
+                                                        <label className="text-xs font-medium text-gray-700">Total</label>
                                                         <input
                                                             type="text"
                                                             value={report.waterTax?.total || "0"}
@@ -627,7 +721,7 @@ export default function ContentPage() {
                                                                 newReports[index].waterTax = { ...newReports[index].waterTax, total: e.target.value };
                                                                 setContent({ ...content, metadata: { ...content.metadata, reports: newReports } });
                                                             }}
-                                                            className="w-full border rounded px-2 py-1 text-sm"
+                                                            className="w-20 border rounded px-2 py-1 text-sm text-right font-medium"
                                                         />
                                                     </div>
                                                 </div>

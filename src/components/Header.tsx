@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Phone, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -65,13 +66,17 @@ export default function Header() {
                     <div className="flex items-center justify-between">
                         {/* Logo Area */}
                         <Link href="/" className="flex items-center gap-3">
-                            <div className="h-12 w-12 rounded-full bg-orange-100 flex items-center justify-center">
-                                {/* Placeholder for Logo */}
-                                <span className="font-bold text-orange-600">GP</span>
+                            <div className="relative h-12 w-12 overflow-hidden rounded-full border border-orange-100">
+                                <Image
+                                    src="/logo.png"
+                                    alt="Grampanchayat Logo"
+                                    fill
+                                    className="object-cover"
+                                />
                             </div>
                             <div>
-                                <h1 className="text-xl font-bold text-gray-900 leading-tight">ग्रामपंचायत उटवद</h1>
-                                <p className="text-xs text-gray-600">ता जालना, जि. जालना</p>
+                                <h1 className="text-xl font-bold text-gray-900 leading-tight">{gpInfo.name}</h1>
+                                <p className="text-xs text-gray-600">{gpInfo.address}</p>
                             </div>
                         </Link>
 

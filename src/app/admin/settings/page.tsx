@@ -2,9 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
+import { Plus, Trash2 } from "lucide-react";
+
+interface LinkItem {
+    label: string;
+    url: string;
+}
 
 export default function SettingsPage() {
     const [isLoading, setIsLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [settings, setSettings] = useState({
         marqueeText: "",
         gpName: "",
@@ -17,6 +24,10 @@ export default function SettingsPage() {
         youtube: "",
         instagram: "",
         mapUrl: "",
+        importantLinks: [] as LinkItem[],
+        usefulLinks: [] as LinkItem[],
+        developerName: "",
+        developerUrl: "",
     });
 
     useEffect(() => {
@@ -29,7 +40,7 @@ export default function SettingsPage() {
             const data = await res.json();
             if (data && data.metadata) {
                 setSettings({
-                    marqueeText: data.title || "", // Using title for marquee text
+                    marqueeText: data.title || "",
                     gpName: data.metadata.gpName || "",
                     gpAddress: data.metadata.gpAddress || "",
                     address: data.metadata.address || "",
@@ -40,6 +51,10 @@ export default function SettingsPage() {
                     youtube: data.metadata.youtube || "",
                     instagram: data.metadata.instagram || "",
                     mapUrl: data.metadata.mapUrl || "",
+                    importantLinks: data.metadata.importantLinks || [],
+                    usefulLinks: data.metadata.usefulLinks || [],
+                    developerName: data.metadata.developerName || "",
+                    developerUrl: data.metadata.developerUrl || "",
                 });
             }
         } catch (error) {
@@ -51,6 +66,7 @@ export default function SettingsPage() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setSaving(true);
         try {
             const res = await fetch("/api/content", {
                 method: "POST",
@@ -69,6 +85,10 @@ export default function SettingsPage() {
                         youtube: settings.youtube,
                         instagram: settings.instagram,
                         mapUrl: settings.mapUrl,
+                        importantLinks: settings.importantLinks,
+                        usefulLinks: settings.usefulLinks,
+                        developerName: settings.developerName,
+                        developerUrl: settings.developerUrl,
                     },
                 }),
             });
@@ -80,13 +100,48 @@ export default function SettingsPage() {
             }
         } catch (error) {
             toast.error("Error saving settings");
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const addLink = (type: "important" | "useful") => {
+        const newLink = { label: "", url: "" };
+        if (type === "important") {
+            setSettings({ ...settings, importantLinks: [...settings.importantLinks, newLink] });
+        } else {
+            setSettings({ ...settings, usefulLinks: [...settings.usefulLinks, newLink] });
+        }
+    };
+
+    const removeLink = (type: "important" | "useful", index: number) => {
+        if (type === "important") {
+            const newLinks = [...settings.importantLinks];
+            newLinks.splice(index, 1);
+            setSettings({ ...settings, importantLinks: newLinks });
+        } else {
+            const newLinks = [...settings.usefulLinks];
+            newLinks.splice(index, 1);
+            setSettings({ ...settings, usefulLinks: newLinks });
+        }
+    };
+
+    const updateLink = (type: "important" | "useful", index: number, field: "label" | "url", value: string) => {
+        if (type === "important") {
+            const newLinks = [...settings.importantLinks];
+            newLinks[index] = { ...newLinks[index], [field]: value };
+            setSettings({ ...settings, importantLinks: newLinks });
+        } else {
+            const newLinks = [...settings.usefulLinks];
+            newLinks[index] = { ...newLinks[index], [field]: value };
+            setSettings({ ...settings, usefulLinks: newLinks });
         }
     };
 
     if (isLoading) return <div>Loading...</div>;
 
     return (
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="max-w-4xl mx-auto space-y-6 pb-10">
             <h1 className="text-2xl font-bold text-gray-800">Global Settings</h1>
 
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -128,6 +183,103 @@ export default function SettingsPage() {
                                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
                                 placeholder="e.g. ता जालना, जि. जालना"
                             />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Footer Links Management */}
+                <div className="bg-white p-6 rounded-lg shadow-sm border">
+                    <h2 className="text-lg font-semibold mb-4 text-orange-600">Footer Links Management</h2>
+
+                    {/* Important Links */}
+                    <div className="mb-8">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="font-medium text-gray-900">Important Links (महत्त्वाच्या लिंक)</h3>
+                            <button
+                                type="button"
+                                onClick={() => addLink("important")}
+                                className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800"
+                            >
+                                <Plus className="h-4 w-4" /> Add Link
+                            </button>
+                        </div>
+                        <div className="space-y-3">
+                            {settings.importantLinks.map((link, index) => (
+                                <div key={index} className="flex gap-3 items-start">
+                                    <div className="flex-1 grid grid-cols-2 gap-3">
+                                        <input
+                                            type="text"
+                                            value={link.label}
+                                            onChange={(e) => updateLink("important", index, "label", e.target.value)}
+                                            placeholder="Label (e.g. आमच्याबद्दल)"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={link.url}
+                                            onChange={(e) => updateLink("important", index, "url", e.target.value)}
+                                            placeholder="URL (e.g. /about)"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => removeLink("important", index)}
+                                        className="text-red-500 hover:text-red-700 p-2"
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                    </button>
+                                </div>
+                            ))}
+                            {settings.importantLinks.length === 0 && (
+                                <p className="text-sm text-gray-500 italic">No links added yet.</p>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Useful Links */}
+                    <div>
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="font-medium text-gray-900">Useful Links (उपयुक्त लिंक)</h3>
+                            <button
+                                type="button"
+                                onClick={() => addLink("useful")}
+                                className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800"
+                            >
+                                <Plus className="h-4 w-4" /> Add Link
+                            </button>
+                        </div>
+                        <div className="space-y-3">
+                            {settings.usefulLinks.map((link, index) => (
+                                <div key={index} className="flex gap-3 items-start">
+                                    <div className="flex-1 grid grid-cols-2 gap-3">
+                                        <input
+                                            type="text"
+                                            value={link.label}
+                                            onChange={(e) => updateLink("useful", index, "label", e.target.value)}
+                                            placeholder="Label (e.g. महाराष्ट्र शासन)"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                        <input
+                                            type="text"
+                                            value={link.url}
+                                            onChange={(e) => updateLink("useful", index, "url", e.target.value)}
+                                            placeholder="URL (e.g. https://...)"
+                                            className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none"
+                                        />
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => removeLink("useful", index)}
+                                        className="text-red-500 hover:text-red-700 p-2"
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                    </button>
+                                </div>
+                            ))}
+                            {settings.usefulLinks.length === 0 && (
+                                <p className="text-sm text-gray-500 italic">No links added yet.</p>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -211,15 +363,44 @@ export default function SettingsPage() {
                     </div>
                 </div>
 
+                {/* Developer Info */}
+                <div className="bg-white p-6 rounded-lg shadow-sm border">
+                    <h2 className="text-xl font-semibold mb-4">Developer Info</h2>
+                    <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Developer Name</label>
+                            <input
+                                type="text"
+                                value={settings.developerName || ""}
+                                onChange={(e) => setSettings({ ...settings, developerName: e.target.value })}
+                                className="w-full border rounded px-3 py-2"
+                                placeholder="e.g. Panchayat Management System"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Developer URL</label>
+                            <input
+                                type="text"
+                                value={settings.developerUrl || ""}
+                                onChange={(e) => setSettings({ ...settings, developerUrl: e.target.value })}
+                                className="w-full border rounded px-3 py-2"
+                                placeholder="e.g. https://example.com"
+                            />
+                        </div>
+                    </div>
+                </div>
+
                 <div className="flex justify-end">
                     <button
-                        type="submit"
-                        className="rounded-md bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 shadow-md"
+                        onClick={handleSubmit}
+                        disabled={saving}
+                        className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
                     >
-                        Save Settings
+                        {saving ? "Saving..." : "Save Settings"}
                     </button>
                 </div>
             </form>
         </div>
     );
 }
+
