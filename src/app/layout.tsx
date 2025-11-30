@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    template: "ग्रामपंचायत उटवद | %s",
-    default: "ग्रामपंचायत उटवद",
+    template: "ग्रामपंचायत मठ पिंपळगाव | %s",
+    default: "ग्रामपंचायत मठ पिंपळगाव",
   },
   description: "Grampanchayat Utwad Official Website",
 };

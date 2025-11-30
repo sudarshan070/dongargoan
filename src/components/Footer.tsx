@@ -30,8 +30,8 @@ import LogoStrip from "./LogoStrip";
 
 export default function Footer() {
     const [settings, setSettings] = useState<FooterSettings>({
-        gpName: "ग्रामपंचायत उटवद",
-        address: "ता जालना, जि. जालना",
+        gpName: "ग्रामपंचायत मठ पिंपळगाव",
+        address: "ता अंबड, जि. जालना",
         phone: "",
         email: "",
         facebook: "",
@@ -49,8 +49,8 @@ export default function Footer() {
             .then((data) => {
                 if (data && data.metadata) {
                     setSettings({
-                        gpName: data.metadata.gpName || "ग्रामपंचायत उटवद",
-                        address: data.metadata.address || "ता जालना, जि. जालना",
+                        gpName: data.metadata.gpName || "ग्रामपंचायत मठ पिंपळगाव",
+                        address: data.metadata.address || "ता अंबड, जि. जालना",
                         phone: data.metadata.phone || "",
                         email: data.metadata.email || "",
                         facebook: data.metadata.facebook || "",
@@ -184,7 +184,7 @@ export default function Footer() {
                 <div className="border-t border-gray-800 bg-gray-950 py-6">
                     <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
                         <p>© {new Date().getFullYear()} {settings.gpName}. All rights reserved.</p>
-                        <p>Designed & Developed by <a href={settings?.developerUrl || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{settings?.developerName || "Panchayat Management System"}</a></p>
+                        <p>Designed & Developed by <a href={settings?.developerUrl || "#"} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{settings?.developerName || "SWARAJ GRAMSOFT 9923227879,9423227879"}</a></p>
                     </div>
                 </div>
             </footer>

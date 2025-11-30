@@ -21,10 +21,10 @@ import ComplaintModal from "@/components/ComplaintModal";
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isTakrarOpen, setIsTakrarOpen] = useState(false);
-    const [marqueeText, setMarqueeText] = useState("ग्रामपंचायत उटवद, ता जालना, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.");
+    const [marqueeText, setMarqueeText] = useState("ग्रामपंचायत मठ पिंपळगाव, ता अंबड, जि. जालना - आपले सहर्ष स्वागत करीत आहे. | पाणीपट्टी व घरपट्टी वेळेवर भरून सहकार्य करावे.");
     const [gpInfo, setGpInfo] = useState({
-        name: "ग्रामपंचायत उटवद",
-        address: "ता जालना, जि. जालना"
+        name: "ग्रामपंचायत मठ पिंपळगाव",
+        address: "ता अंबड, जि. जालना"
     });
 
     useEffect(() => {
@@ -35,8 +35,8 @@ export default function Header() {
                     if (data.title) setMarqueeText(data.title);
                     if (data.metadata) {
                         setGpInfo({
-                            name: data.metadata.gpName || "ग्रामपंचायत उटवद",
-                            address: data.metadata.gpAddress || "ता जालना, जि. जालना"
+                            name: data.metadata.gpName || "ग्रामपंचायत मठ पिंपळगाव",
+                            address: data.metadata.gpAddress || "ता अंबड, जि. जालना"
                         });
                     }
                 }

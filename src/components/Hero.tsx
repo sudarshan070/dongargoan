@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 
 export default function Hero() {
     const [content, setContent] = useState({
-        title: "ग्रामपंचायत उटवद",
-        subtitle: "ता जालना, जि. जालना",
+        title: "ग्रामपंचायत मठ पिंपळगाव",
+        subtitle: "ता अंबड, जि. जालना",
         metadata: { videoUrl: "", imageUrl: "" }
     });
 
@@ -16,8 +16,8 @@ export default function Hero() {
             .then((data) => {
                 if (data.title) {
                     setContent({
-                        title: data.title || "ग्रामपंचायत उटवद",
-                        subtitle: data.subtitle || "ता जालना, जि. जालना",
+                        title: data.title || "ग्रामपंचायत मठ पिंपळगाव",
+                        subtitle: data.subtitle || "ता अंबड, जि. जालना",
                         metadata: data.metadata || { videoUrl: "", imageUrl: "" }
                     });
                 }
