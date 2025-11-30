@@ -30,8 +30,8 @@ import LogoStrip from "./LogoStrip";
 
 export default function Footer() {
     const [settings, setSettings] = useState<FooterSettings>({
-        gpName: "ग्रामपंचायत मठ पिंपळगाव",
-        address: "ता अंबड, जि. जालना",
+        gpName: "ग्रामपंचायत सांयगाव",
+        address: "ता बदनापूर, जि. जालना",
         phone: "",
         email: "",
         facebook: "",
@@ -49,8 +49,8 @@ export default function Footer() {
             .then((data) => {
                 if (data && data.metadata) {
                     setSettings({
-                        gpName: data.metadata.gpName || "ग्रामपंचायत मठ पिंपळगाव",
-                        address: data.metadata.address || "ता अंबड, जि. जालना",
+                        gpName: data.metadata.gpName || "ग्रामपंचायत सांयगाव",
+                        address: data.metadata.address || "ता बदनापूर, जि. जालना",
                         phone: data.metadata.phone || "",
                         email: data.metadata.email || "",
                         facebook: data.metadata.facebook || "",

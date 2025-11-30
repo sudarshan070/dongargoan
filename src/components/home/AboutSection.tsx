@@ -32,12 +32,12 @@ export default function AboutSection() {
                             {content.subtitle || "आमच्याबद्दल"}
                         </div>
                         <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                            {content.title || "ग्रामपंचायत मठ पिंपळगाव मध्ये आपले स्वागत आहे"}
+                            {content.title || "ग्रामपंचायत सांयगाव मध्ये आपले स्वागत आहे"}
                         </h2>
                         <div
                             className="prose prose-orange text-gray-600"
                             dangerouslySetInnerHTML={{
-                                __html: content.body || "<p>मठ पिंपळगाव गाव हे जालना जिल्ह्यातील जालना तालुक्यात वसलेले एक निसर्गरम्य आणि प्रगतिशील गाव आहे. गावाने संत गाडगेबाबा ग्रामस्वच्छता अभियानात उल्लेखनीय कार्य केले आहे.</p>"
+                                __html: content.body || "<p>सांयगाव गाव हे जालना जिल्ह्यातील जालना तालुक्यात वसलेले एक निसर्गरम्य आणि प्रगतिशील गाव आहे. गावाने संत गाडगेबाबा ग्रामस्वच्छता अभियानात उल्लेखनीय कार्य केले आहे.</p>"
                             }}
                         />
                     </div>
@@ -46,12 +46,12 @@ export default function AboutSection() {
                             {content.subtitle2 || "यशोगाथा"}
                         </div>
                         <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                            {content.title2 || "ग्रामपंचायत मठ पिंपळगाव मध्ये आपले स्वागत आहे"}
+                            {content.title2 || "ग्रामपंचायत सांयगाव मध्ये आपले स्वागत आहे"}
                         </h2>
                         <div
                             className="prose prose-orange text-gray-600"
                             dangerouslySetInnerHTML={{
-                                __html: content.body2 || content.body || "<p>मठ पिंपळगाव गाव हे जालना जिल्ह्यातील जालना तालुक्यात वसलेले एक निसर्गरम्य आणि प्रगतिशील गाव आहे. गावाने संत गाडगेबाबा ग्रामस्वच्छता अभियानात उल्लेखनीय कार्य केले आहे.</p>"
+                                __html: content.body2 || content.body || "<p>सांयगाव गाव हे जालना जिल्ह्यातील जालना तालुक्यात वसलेले एक निसर्गरम्य आणि प्रगतिशील गाव आहे. गावाने संत गाडगेबाबा ग्रामस्वच्छता अभियानात उल्लेखनीय कार्य केले आहे.</p>"
                             }}
                         />
                     </div>

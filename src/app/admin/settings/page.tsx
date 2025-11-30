@@ -171,7 +171,7 @@ export default function SettingsPage() {
                                 value={settings.gpName}
                                 onChange={(e) => setSettings({ ...settings, gpName: e.target.value })}
                                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
-                                placeholder="e.g. ग्रामपंचायत मठ पिंपळगाव"
+                                placeholder="e.g. ग्रामपंचायत सांयगाव"
                             />
                         </div>
                         <div>
@@ -181,7 +181,7 @@ export default function SettingsPage() {
                                 value={settings.gpAddress}
                                 onChange={(e) => setSettings({ ...settings, gpAddress: e.target.value })}
                                 className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:outline-none"
-                                placeholder="e.g. ता अंबड, जि. जालना"
+                                placeholder="e.g. ता बदनापूर, जि. जालना"
                             />
                         </div>
                     </div>
